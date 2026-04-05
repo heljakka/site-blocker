@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 360px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 16px;
+  }
+  h2 { font-size: 16px; margin-bottom: 12px; color: #fff; }
+  h3 { font-size: 13px; margin-bottom: 8px; color: #ccc; }
+
+  .section { margin-bottom: 16px; }
+
+  textarea {
+    width: 100%;
+    height: 140px;
+    background: #16213e;
+    color: #e0e0e0;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 12px;
+    resize: vertical;
+  }
+
+  button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn-save {
+    background: #4361ee;
+    color: #fff;
+    margin-top: 8px;
+  }
+  .btn-save:hover { background: #3a56d4; }
+
+  .btn-bypass {
+    background: #e63946;
+    color: #fff;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .btn-bypass:hover { background: #c1121f; }
+
+  .btn-cancel {
+    background: #555;
+    color: #fff;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .bypass-status {
+    background: #e63946;
+    color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .warning-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+  .warning-overlay.active { display: flex; }
+  .warning-icon { font-size: 48px; margin-bottom: 12px; }
+  .warning-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e63946;
+    margin-bottom: 10px;
+  }
+  .warning-text {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    max-width: 300px;
+  }
+  .warning-buttons { display: flex; gap: 10px; }
+  .btn-nevermind {
+    background: #4361ee;
+    color: #fff;
+  }
+  .btn-proceed {
+    background: #555;
+    color: #999;
+    font-size: 11px;
+  }
+
+  .saved-msg {
+    color: #4cc9f0;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <h2>Site Blocker</h2>
+
+  <div class="section" id="bypassSection"></div>
+
+  <div class="section">
+    <h3>Blocked Sites (one per line)</h3>
+    <textarea id="sites"></textarea>
+    <button class="btn-save" id="saveBtn">Save List</button>
+    <div class="saved-msg" id="savedMsg">Saved!</div>
+  </div>
+
+  <div class="section" id="bypassBtnSection">
+    <button class="btn-bypass" id="bypassBtn">Bypass for 15 Minutes</button>
+  </div>
+
+  <div class="warning-overlay" id="warningOverlay">
+    <div class="warning-icon">&#9888;</div>
+    <div class="warning-title">Are you sure?</div>
+    <div class="warning-text">
+      You set up this blocker for a reason.<br><br>
+      Bypassing it means 15 minutes of access to every blocked site.
+      That "quick check" usually turns into an hour.<br><br>
+      <strong>Is what you need to do right now actually worth it?</strong>
+    </div>
+    <div class="warning-buttons">
+      <button class="btn-nevermind" id="nevermindBtn">No, stay focused</button>
+      <button class="btn-proceed" id="proceedBtn">Bypass anyway</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
